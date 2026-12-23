@@ -1,0 +1,588 @@
+{
+ "materials": [
+  {
+   "name": "WoodFloor",
+   "texture": "wood_floor",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Wood",
+   "texture": "wood",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "WoodDark",
+   "texture": "wood",
+   "colour": "#8f7a6c",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "WoodLight",
+   "texture": "wood_light",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Cabinet",
+   "texture": "wood_light",
+   "colour": "#5a94a6",
+   "metallic": 0,
+   "smoothness": 1.2,
+   "glow": 0
+  },
+  {
+   "name": "FloorTile",
+   "texture": "floor_tile",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "WallTile",
+   "texture": "wall_tile",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Plaster",
+   "texture": "plaster",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Brick",
+   "texture": "brick",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Firebrick",
+   "texture": "firebrick",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Paving",
+   "texture": "paving",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Granite",
+   "texture": "granite",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Marble",
+   "texture": "marble",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Grass",
+   "texture": "grass",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Bark",
+   "texture": "bark",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Leaf",
+   "texture": "leaf",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Foliage",
+   "texture": "grass",
+   "colour": "#b8d08c",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "FoliageDark",
+   "texture": "grass",
+   "colour": "#6f8a55",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Coir",
+   "texture": "coir",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Steel",
+   "texture": "steel",
+   "colour": "#ffffff",
+   "metallic": 0.8,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Iron",
+   "texture": "iron",
+   "colour": "#ffffff",
+   "metallic": 0.3,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Brass",
+   "texture": "",
+   "colour": "#d0a24c",
+   "metallic": 0.85,
+   "smoothness": 0.65,
+   "glow": 0
+  },
+  {
+   "name": "Gold",
+   "texture": "",
+   "colour": "#f2b632",
+   "metallic": 0.9,
+   "smoothness": 0.72,
+   "glow": 0
+  },
+  {
+   "name": "Enamel",
+   "texture": "",
+   "colour": "#b8321f",
+   "metallic": 0,
+   "smoothness": 0.85,
+   "glow": 0
+  },
+  {
+   "name": "Porcelain",
+   "texture": "",
+   "colour": "#f6f1e6",
+   "metallic": 0,
+   "smoothness": 0.8,
+   "glow": 0
+  },
+  {
+   "name": "Glass",
+   "texture": "",
+   "colour": "#cfe0dc",
+   "metallic": 0.1,
+   "smoothness": 0.9,
+   "glow": 0
+  },
+  {
+   "name": "Gingham",
+   "texture": "gingham",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Cushion",
+   "texture": "fabric",
+   "colour": "#4f8c82",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Carpet",
+   "texture": "carpet",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "ArtHills",
+   "texture": "art_hills",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "ArtFruit",
+   "texture": "art_fruit",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "ArtSloth",
+   "texture": "art_sloth",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Card",
+   "texture": "fabric",
+   "colour": "#f3ead6",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Terracotta",
+   "texture": "plaster",
+   "colour": "#c9724a",
+   "metallic": 0,
+   "smoothness": 2,
+   "glow": 0
+  },
+  {
+   "name": "Soil",
+   "texture": "char",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Bun",
+   "texture": "bun",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Patty",
+   "texture": "patty",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Pizza",
+   "texture": "cheese",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Crust",
+   "texture": "bun",
+   "colour": "#f3dcb8",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Soup",
+   "texture": "soup",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Char",
+   "texture": "char",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Lettuce",
+   "texture": "",
+   "colour": "#7fb347",
+   "metallic": 0,
+   "smoothness": 0.45,
+   "glow": 0
+  },
+  {
+   "name": "Tomato",
+   "texture": "",
+   "colour": "#c5331f",
+   "metallic": 0,
+   "smoothness": 0.7,
+   "glow": 0
+  },
+  {
+   "name": "CheeseSlice",
+   "texture": "",
+   "colour": "#f2b233",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "Pepperoni",
+   "texture": "patty",
+   "colour": "#ff7a5c",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Sesame",
+   "texture": "",
+   "colour": "#f4e3bd",
+   "metallic": 0,
+   "smoothness": 0.4,
+   "glow": 0
+  },
+  {
+   "name": "Basil",
+   "texture": "",
+   "colour": "#3f7a32",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "Cream",
+   "texture": "",
+   "colour": "#fbf1dc",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Ember",
+   "texture": "",
+   "colour": "#ff5a14",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "glow": 1.1
+  },
+  {
+   "name": "BulbYellow",
+   "texture": "",
+   "colour": "#ffc84a",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0.55
+  },
+  {
+   "name": "BulbOrange",
+   "texture": "",
+   "colour": "#ff7d45",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0.55
+  },
+  {
+   "name": "BulbGreen",
+   "texture": "",
+   "colour": "#5fd0a8",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0.55
+  },
+  {
+   "name": "Cable",
+   "texture": "",
+   "colour": "#2b2a28",
+   "metallic": 0,
+   "smoothness": 0.3,
+   "glow": 0
+  },
+  {
+   "name": "Skin",
+   "texture": "skin",
+   "colour": "#f0c49a",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Lips",
+   "texture": "",
+   "colour": "#a85c4d",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "Shirt",
+   "texture": "fabric",
+   "colour": "#5b7fb0",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Knit",
+   "texture": "knit",
+   "colour": "#e07a5f",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Trousers",
+   "texture": "twill",
+   "colour": "#46526b",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Hair",
+   "texture": "hair",
+   "colour": "#5a3b28",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "White",
+   "texture": "fabric",
+   "colour": "#f6f3ec",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Vest",
+   "texture": "twill",
+   "colour": "#2c4a50",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Black",
+   "texture": "twill",
+   "colour": "#2b2b33",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Scarf",
+   "texture": "fabric",
+   "colour": "#c0341f",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Shoe",
+   "texture": "skin",
+   "colour": "#4a3020",
+   "metallic": 0,
+   "smoothness": 1.6,
+   "glow": 0
+  },
+  {
+   "name": "Sole",
+   "texture": "",
+   "colour": "#1f1b19",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "glow": 0
+  },
+  {
+   "name": "EyeWhite",
+   "texture": "",
+   "colour": "#f7f4ee",
+   "metallic": 0,
+   "smoothness": 0.9,
+   "glow": 0
+  },
+  {
+   "name": "Iris",
+   "texture": "",
+   "colour": "#4a3020",
+   "metallic": 0,
+   "smoothness": 0.9,
+   "glow": 0
+  },
+  {
+   "name": "Pupil",
+   "texture": "",
+   "colour": "#0b0909",
+   "metallic": 0,
+   "smoothness": 0.95,
+   "glow": 0
+  },
+  {
+   "name": "Fur",
+   "texture": "fur",
+   "colour": "#a07a56",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "FurLight",
+   "texture": "fur",
+   "colour": "#ead6b0",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "FurDark",
+   "texture": "fur",
+   "colour": "#5a3f2d",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Claw",
+   "texture": "",
+   "colour": "#e0d0ab",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Nose",
+   "texture": "",
+   "colour": "#2a1c17",
+   "metallic": 0,
+   "smoothness": 0.75,
+   "glow": 0
+  }
+ ]
+}

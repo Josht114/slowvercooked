@@ -10,7 +10,7 @@ namespace Slovercooked
         public Dish dish;
         public int neededLevel;
         public Transform gear;
-        public Vector3 foodSpot;
+        public Vector3 cookSpot, readySpot;
 
         [System.NonSerialized] public StationState state;
         [System.NonSerialized] public float time;
@@ -24,8 +24,16 @@ namespace Slovercooked
             time = 0;
             if (food) Destroy(food);
             food = null;
-            if (s == StationState.Burnt) food = Kit.BurntModel(gear, foodSpot.x, foodSpot.y, foodSpot.z);
-            else if (s != StationState.Idle) food = Kit.DishModel(dish, gear, foodSpot.x, foodSpot.y, foodSpot.z);
+            if (s == StationState.Cooking && dish == Dish.Burger) food = Show("Patties", cookSpot);
+            else if (s == StationState.Cooking && dish == Dish.Pizza)
+            {
+                food = Show("PizzaBaking", cookSpot);
+                food.transform.localScale *= .72f; // small enough for the oven's mouth
+            }
+            else if (s == StationState.Ready) food = Show(dish.ToString(), readySpot);
+            else if (s == StationState.Burnt) food = Show("Burnt", readySpot);
         }
+
+        GameObject Show(string model, Vector3 at) => Kit.Model(model, gear, at.x, at.y, at.z).gameObject;
     }
 }

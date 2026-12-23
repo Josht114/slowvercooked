@@ -10,3 +10,4 @@
 .vs/
 *.slnx
 .vscode/
+__pycache__/

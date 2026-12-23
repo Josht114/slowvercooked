@@ -358,7 +358,7 @@ namespace Slovercooked
             var cam = new GameObject("Icon camera").AddComponent<Camera>();
             cam.enabled = false;
             cam.orthographic = true;
-            cam.orthographicSize = .42f;
+            cam.orthographicSize = .43f;
             cam.nearClipPlane = .1f;
             cam.farClipPlane = 10;
             cam.clearFlags = CameraClearFlags.SolidColor;
@@ -390,6 +390,20 @@ namespace Slovercooked
         }
 
         public static Texture2D CircleTexture() => Draw(64, p => p.magnitude <= 1);
+
+        /// <summary>A puff that fades towards its edge, for steam and smoke.</summary>
+        public static Texture2D PuffTexture()
+        {
+            var tex = new Texture2D(64, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < 64; y++)
+                for (int x = 0; x < 64; x++)
+                {
+                    float d = new Vector2((x + .5f) / 32 - 1, (y + .5f) / 32 - 1).magnitude, a = Mathf.Clamp01(1 - d);
+                    tex.SetPixel(x, y, new Color(1, 1, 1, a * a * (3 - 2 * a)));
+                }
+            tex.Apply();
+            return tex;
+        }
 
         static Sprite StarSprite()
         {

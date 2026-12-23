@@ -85,7 +85,7 @@ namespace Slovercooked
             QualitySettings.vSyncCount = 1;
             Load();
             sfx = gameObject.AddComponent<Sfx>();
-            Player = Person.Create("Player", new Look { skin = "#9a7350", top = "#9a7350", legs = "#7d5b3e", hat = Person.ChefHat, sloth = true });
+            Player = Person.Create("Player", new Look { model = "Sloth" });
             Player.Pos = new Vector2(0, 2.8f);
             Player.transform.rotation = Quaternion.Euler(0, 180, 0);
             MakeRing();
@@ -141,13 +141,13 @@ namespace Slovercooked
             while (waiters.Count < Level(Up.Waiter))
             {
                 var w = new Waiter { home = new Vector2(-9 + waiters.Count * 17, 2.7f) };
-                w.body = Person.Create("Waiter", new Look { skin = "#c98d63", top = "#2f5d62", legs = "#2b2b33", hair = "#33231b" });
+                w.body = Person.Create("Waiter", new Look { model = "Waiter", skin = waiters.Count == 0 ? "#c98d63" : "#f0c49a", hair = waiters.Count == 0 ? "#33231b" : "#a8552b" });
                 w.body.Pos = w.home;
                 waiters.Add(w);
             }
             if (Level(Up.Cook) > 0 && !cook)
             {
-                cook = Person.Create("Cook", new Look { skin = "#f0c49a", top = "#fff6e4", legs = "#46526b", hat = Person.ChefHat, hair = "#a8552b" });
+                cook = Person.Create("Cook", new Look { model = "Cook", skin = "#f0c49a", hair = "#7a4526" });
                 cook.Pos = new Vector2(-1.7f, 3.5f);
             }
         }
@@ -256,9 +256,9 @@ namespace Slovercooked
                 {
                     position = new Vector3(s.X + Random.Range(-.25f, .25f), 1.9f, 4.8f),
                     velocity = Vector3.up * .9f,
-                    startColor = s.state == StationState.Burnt ? new Color(.2f, .16f, .14f, .7f) : new Color(1, 1, 1, .55f),
+                    startColor = s.state == StationState.Burnt ? new Color(.16f, .13f, .12f, .8f) : new Color(1, 1, 1, .5f),
                     startLifetime = 1.3f,
-                    startSize = Random.Range(.25f, .45f),
+                    startSize = Random.Range(.45f, .8f),
                 }, 1);
             }
         }
@@ -363,11 +363,11 @@ namespace Slovercooked
             var c = new Customer { table = table, order = Any(menu), tag = hud.NewTag(true) };
             c.body = Person.Create("Customer", new Look
             {
+                model = Any(new[] { "CustomerA", "CustomerB", "CustomerC" }),
                 skin = Any(new[] { "#f0c49a", "#c98d63", "#8d5a3b", "#f6d5b5" }),
-                top = Any(new[] { "#5b7fb0", "#e9a21f", "#8a5aa0", "#4f9160", "#e07a5f" }),
+                top = Any(new[] { "#5b7fb0", "#d9a03a", "#8a6a9c", "#5f8f68", "#cf6f57" }),
                 legs = Any(new[] { "#46526b", "#5b4636", "#3d5a50" }),
                 hair = Any(new[] { "#33231b", "#7a4526", "#d9a441", "#8d8d8d" }),
-                hat = Random.value < .25f ? "#d8432e" : null,
             });
             var t = table.Pos;
             c.body.Pos = new Vector2(13.5f, Restaurant.AisleZ - 3);
@@ -390,7 +390,7 @@ namespace Slovercooked
             else
             {
                 c.body.Face(Vector2.down, dt);
-                c.body.Animate(false, dt, true);
+                c.body.Animate(false, dt, true, c.mood == Mood.Eating);
                 var above = new Vector3(c.table.Pos.x, 2.3f, c.table.Pos.y);
                 if (c.mood == Mood.Waiting && (c.patience -= dt) <= 0)
                 {
@@ -403,9 +403,7 @@ namespace Slovercooked
                 else if (c.mood == Mood.Eating)
                 {
                     c.eating -= dt;
-                    c.body.head.localRotation = Quaternion.Euler(Mathf.Sin(c.eating * 7) * 9, 0, 0);
                     if (c.eating > 0) return;
-                    c.body.head.localRotation = Quaternion.identity;
                     Save.money += c.pay;
                     earned += c.pay;
                     served++;
@@ -555,7 +553,7 @@ namespace Slovercooked
             var g = new Gradient();
             g.SetKeys(new[] { new GradientColorKey(Color.white, 0) }, new[] { new GradientAlphaKey(1, 0), new GradientAlphaKey(0, 1) });
             fade.color = g;
-            smoke.GetComponent<ParticleSystemRenderer>().material = new Material(Shader.Find("Sprites/Default")) { mainTexture = Hud.CircleTexture() };
+            smoke.GetComponent<ParticleSystemRenderer>().material = new Material(Shader.Find("Sprites/Default")) { mainTexture = Hud.PuffTexture() };
             smoke.Play();
         }
     }

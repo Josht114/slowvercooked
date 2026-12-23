@@ -3,22 +3,43 @@ using UnityEngine;
 
 namespace Slovercooked
 {
+    /// <summary>Which model to use, and the colours to give it. Leave a colour out to keep the model's own.</summary>
     public struct Look
     {
-        public string skin, top, legs, hat, hair;
-        public bool sloth;
+        public string model, skin, top, legs, hair;
+
+        public string Tint(string material)
+        {
+            switch (material)
+            {
+                case "Skin": return skin;
+                case "Shirt": case "Knit": return top;
+                case "Trousers": return legs;
+                case "Hair": return hair;
+                default: return null;
+            }
+        }
     }
 
     /// <summary>A body that can walk along a path and carry dishes. Game decides what it does.</summary>
     public class Person : MonoBehaviour
     {
-        public const string ChefHat = "#fffdf5";
+        const float SeatDrop = .25f; // how far the hips sink to reach the chair
+
+        /// <summary>A bone that swings forwards and backwards. Angles are measured from hanging straight down.</summary>
+        class Joint
+        {
+            public Transform bone;
+            public Quaternion rest;
+            public float angle;
+        }
 
         public readonly List<Vector2> path = new List<Vector2>(); // floor points as x, z
         public readonly List<Dish> carry = new List<Dish>();
-        public Transform head;
-        Transform body, legL, legR, armL, armR, hold;
-        float phase;
+        Transform model, hold, handL, handR;
+        Vector3 standing;
+        Joint spine, head, armL, armR, foreL, foreR, legL, legR, shinL, shinR;
+        float phase, drop;
 
         public Vector2 Pos
         {
@@ -34,71 +55,80 @@ namespace Slovercooked
             return p;
         }
 
-        static Transform Limb(Transform parent, string hex, float x, float y, float radius, float length)
+        void Build(Look look)
         {
-            var joint = Kit.Group("Limb", parent, x, y, 0);
-            Kit.Pill(joint, hex, 0, -length / 2, 0, radius, length + radius * 2);
-            return joint;
+            model = Kit.Model("Characters/" + look.model, transform, turn: 0, tint: look.Tint);
+            standing = model.localPosition;
+            var bones = new Dictionary<string, Transform>();
+            foreach (var t in model.GetComponentsInChildren<Transform>()) bones[t.name] = t;
+            Joint Find(string bone) => new Joint { bone = bones[bone], rest = Quaternion.Inverse(transform.rotation) * bones[bone].rotation };
+            spine = Find("Spine");
+            head = Find("Head");
+            armL = Find("UpperArm.L"); foreL = Find("LowerArm.L"); handL = bones["Hand.L"];
+            armR = Find("UpperArm.R"); foreR = Find("LowerArm.R"); handR = bones["Hand.R"];
+            legL = Find("UpperLeg.L"); shinL = Find("LowerLeg.L");
+            legR = Find("UpperLeg.R"); shinR = Find("LowerLeg.R");
+            hold = Kit.Group("Hold", transform);
+            phase = Random.value * 6; // so people don't breathe in step
         }
 
-        void Build(Look k)
+        void Bend(Joint j, float angle, float ease = 1)
         {
-            body = Kit.Group("Body", transform);
-            legL = Limb(transform, k.legs, -.15f, .44f, .12f, .26f);
-            legR = Limb(transform, k.legs, .15f, .44f, .12f, .26f);
-            Kit.Pill(body, k.top, 0, .82f, 0, .31f, .98f);
-            float arm = k.sloth ? .5f : .38f;
-            armL = Limb(body, k.sloth ? k.skin : k.top, -.38f, 1.08f, .09f, arm);
-            armR = Limb(body, k.sloth ? k.skin : k.top, .38f, 1.08f, .09f, arm);
-            foreach (var a in new[] { armL, armR }) Kit.Ball(a, k.sloth ? "#e8d3ad" : k.skin, 0, -arm - .05f, 0, .1f);
+            j.angle = Mathf.Lerp(j.angle, angle, ease);
+            j.bone.rotation = transform.rotation * Quaternion.Euler(j.angle, 0, 0) * j.rest;
+        }
 
-            head = Kit.Group("Head", body, 0, 1.5f, 0);
-            Kit.Ball(head, k.skin, 0, 0, 0, .32f);
-            if (k.sloth)
+        /// <summary>Turns the finished body into a golden statue with a raised arm.</summary>
+        public void MakeStatue()
+        {
+            foreach (var r in GetComponentsInChildren<Renderer>())
             {
-                Kit.Ball(head, "#ecd9b4", 0, -.02f, .11f, .26f, 1, .9f, .9f);
-                foreach (int s in new[] { -1, 1 })
-                {
-                    Kit.Ball(head, "#5d4030", s * .13f, .02f, .3f, .1f, 1.35f, .75f, .5f).localRotation = Quaternion.Euler(0, 0, s * 28);
-                    Kit.Ball(head, "#111111", s * .11f, .03f, .355f, .04f);
-                    Kit.Ball(head, "#ffffff", s * .11f + .012f, .045f, .39f, .014f);
-                }
-                Kit.Ball(head, "#33231b", 0, -.06f, .36f, .055f, 1.3f, .8f, 1);
-                Kit.Box(head, "#5d4030", 0, -.15f, .325f, .15f, .02f, .03f);
-                Kit.Box(body, "#fffdf5", 0, .72f, .29f, .46f, .5f, .06f);
-                Kit.Box(body, "#d8432e", 0, 1.14f, .24f, .5f, .1f, .1f);
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++) mats[i] = Kit.Mat("Gold");
+                r.sharedMaterials = mats;
+            }
+            Bend(armR, -160);
+            Bend(foreR, -185);
+            Bend(armL, 12);
+            Bend(foreL, -35);
+        }
+
+        public void Animate(bool moving, float dt, bool seated = false, bool eating = false)
+        {
+            phase += dt * (moving ? 9.5f : 2);
+            float ease = Mathf.Min(1, dt * 14), swing = Mathf.Sin(phase);
+
+            drop = Mathf.Lerp(drop, seated ? SeatDrop : 0, ease);
+            float bob = moving ? Mathf.Abs(Mathf.Cos(phase)) * .035f - .02f : 0;
+            model.localPosition = standing + Vector3.up * (bob - drop);
+
+            // Parents first: each bone's angle is set from the body, not from the bone above it
+            Bend(spine, moving ? 4 : eating ? 7 : swing * .8f, ease);
+            Bend(head, eating ? 14 + Mathf.Sin(phase * 3) * 5 : moving ? 2 : swing * 1.2f, ease);
+
+            if (seated) { Bend(legL, -86, ease); Bend(legR, -86, ease); Bend(shinL, 0, ease); Bend(shinR, 0, ease); }
+            else if (moving)
+            {
+                float knee = Mathf.Cos(phase);
+                Bend(legL, -swing * 30, ease); Bend(shinL, -swing * 30 + 8 + Mathf.Max(0, knee) * 48, ease);
+                Bend(legR, swing * 30, ease); Bend(shinR, swing * 30 + 8 + Mathf.Max(0, -knee) * 48, ease);
+            }
+            else { Bend(legL, 0, ease); Bend(shinL, 0, ease); Bend(legR, 0, ease); Bend(shinR, 0, ease); }
+
+            if (carry.Count > 0) { Bend(armL, -22, ease); Bend(armR, -22, ease); Bend(foreL, -88, ease); Bend(foreR, -88, ease); }
+            else if (seated)
+            {
+                float lift = eating ? Mathf.Max(0, Mathf.Sin(phase * 1.5f)) : 0; // fork to mouth
+                Bend(armL, -38, ease); Bend(foreL, -114, ease); // hands resting on the table
+                Bend(armR, -38 - lift * 12, ease); Bend(foreR, -114 - lift * 34, ease);
             }
             else
             {
-                foreach (int s in new[] { -1, 1 }) Kit.Ball(head, "#2a1c15", s * .12f, .03f, .29f, .04f);
-                if (k.hair != null) Kit.Ball(head, k.hair, 0, .08f, -.06f, .34f, 1, .95f, .95f);
+                float arm = moving ? swing * 26 : 0, elbow = moving ? 24 : 9;
+                Bend(armL, arm, ease); Bend(foreL, arm - elbow, ease);
+                Bend(armR, -arm, ease); Bend(foreR, -arm - elbow, ease);
             }
-            if (k.hat != null)
-            {
-                Kit.Disc(head, k.hat, 0, .36f, 0, .24f, .2f);
-                if (k.hat == ChefHat) Kit.Ball(head, k.hat, 0, .52f, 0, .27f, 1, .7f, 1);
-                else Kit.Box(head, k.hat, 0, .29f, .26f, .3f, .04f, .26f);
-            }
-            hold = Kit.Group("Hold", body, 0, .95f, .55f);
-        }
-
-        /// <summary>Turns the finished body into a golden statue.</summary>
-        public void MakeStatue()
-        {
-            foreach (var r in GetComponentsInChildren<Renderer>()) r.sharedMaterial = Kit.Gold();
-            armR.localRotation = Quaternion.Euler(180, 0, 0);
-        }
-
-        public void Animate(bool moving, float dt, bool seated = false)
-        {
-            phase += dt * (moving ? 11 : 2);
-            float swing = moving ? Mathf.Sin(phase) * 40 : 0, ease = Mathf.Min(1, dt * 14);
-            void To(Transform joint, float angle) => joint.localRotation = Quaternion.Slerp(joint.localRotation, Quaternion.Euler(angle, 0, 0), ease);
-            To(legL, seated ? -83 : swing);
-            To(legR, seated ? -83 : -swing);
-            To(armL, carry.Count > 0 ? -77 : seated ? -40 : -swing);
-            To(armR, carry.Count > 0 ? -77 : seated ? -40 : swing);
-            body.localPosition = new Vector3(0, moving ? Mathf.Abs(Mathf.Sin(phase)) * .06f : Mathf.Sin(phase) * .012f, 0);
+            hold.position = (handL.position + handR.position) / 2 + transform.forward * .1f + Vector3.up * .05f;
         }
 
         public void Face(Vector2 dir, float dt)
@@ -125,7 +155,7 @@ namespace Slovercooked
         void ShowCarry()
         {
             foreach (Transform t in hold) Destroy(t.gameObject);
-            for (int i = 0; i < carry.Count; i++) Kit.DishModel(carry[i], hold, 0, i * .38f, 0);
+            for (int i = 0; i < carry.Count; i++) Kit.DishModel(carry[i], hold, 0, i * .36f, 0);
         }
     }
 }
