@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slovercooked guide: ingredients, meals and unlocks</title>
+<style>
+:root { color-scheme: light; --paper:#fff6e4; --card:#fffdf7; --ink:#3b2417; --soft:#725845; --line:#dcc9a9; --green:#2f7347; --red:#b02a18; --head:Rockwell,"Roboto Slab","Bookman Old Style",Georgia,serif; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+main, header, footer { max-width:1080px; margin:0 auto; padding:0 20px; }
+h1,h2,h3,h4 { font-family:var(--head); line-height:1.15; text-wrap:balance; }
+header { padding-top:44px; }
+h1 { font-size:clamp(2.1rem,6vw,3.4rem); }
+header p { max-width:62ch; margin-top:12px; color:var(--soft); }
+nav { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:20px; padding-bottom:20px; border-bottom:3px solid var(--ink); }
+a { color:var(--green); font-weight:600; text-underline-offset:3px; }
+h2 { font-size:1.9rem; margin:48px 0 6px; }
+.lead { color:var(--soft); max-width:62ch; margin-bottom:20px; }
+.meals { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr)); gap:18px; }
+.ticket { background:var(--card); border:1px solid var(--line); border-top:6px solid var(--red); padding:16px 18px; display:flex; flex-direction:column; }
+.ticket h3 { font-size:1.5rem; margin:2px 0 10px; }
+.when { color:var(--red); font-weight:600; }
+.ticket ul { padding-left:20px; }
+.get { color:var(--soft); margin:10px 0 14px; }
+dl { display:flex; gap:28px; margin-top:auto; border-top:1px dashed var(--line); padding-top:10px; }
+dt { font-size:.875rem; color:var(--soft); }
+dd { font:700 1.25rem var(--head); color:var(--green); }
+.scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); }
+table { border-collapse:collapse; width:100%; min-width:800px; }
+th,td { text-align:left; padding:10px 14px; vertical-align:top; border-bottom:1px solid var(--line); }
+tbody tr:last-child > * { border-bottom:0; }
+thead th { background:var(--ink); color:var(--paper); font-weight:600; vertical-align:bottom; }
+.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td small { display:block; font-size:.875rem; color:var(--soft); }
+.pick { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+button { font:600 .95rem "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--card); border:1px solid var(--soft); border-radius:6px; padding:9px 14px; cursor:pointer; }
+button:hover { background:#f6e6c6; }
+button[aria-pressed=true] { background:var(--green); border-color:var(--green); color:#fff; }
+:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.day { display:grid; grid-template-columns:110px 1fr; border-top:1px solid var(--line); padding:14px 0; }
+.day h3 span { display:block; font:400 .9rem "Segoe UI",system-ui,sans-serif; color:var(--soft); }
+.day h3 b { font-size:1.9rem; }
+.day ul { list-style:none; padding:0; display:grid; gap:14px; }
+.day li { display:grid; grid-template-columns:1fr 140px 190px; gap:4px 18px; }
+.day h4 { font-size:1.1rem; }
+.need { color:var(--red); }
+.shop { color:var(--soft); }
+.cost { font-weight:700; color:var(--green); text-align:right; }
+[hidden] { display:none !important; }
+footer { padding-top:28px; padding-bottom:48px; color:var(--soft); }
+@media (max-width:720px) {
+  .day { grid-template-columns:78px 1fr; }
+  .day li { grid-template-columns:1fr; gap:2px; }
+  .cost { text-align:left; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Slovercooked guide</h1>
+<p>Every meal, ingredient and unlock. “After day 5” means it goes on sale when the restaurant closes on day 5, and stays on sale from then on.</p>
+<nav aria-label="Sections"><a href="#meals">Meals</a><a href="#ingredients">Ingredients</a><a href="#unlocks">Unlocks</a></nav>
+</header>
+<main>
+<h2 id="meals">Meals</h2>
+<p class="lead">Prices are before tips. Food cost is what the ingredients for one meal cost with a normal order.</p>
+<div class="meals"><article class="ticket"><p class="when">From the start</p><h3>Burger</h3><ul><li>Bun</li><li>Meat, cooked on the grill (7 seconds)</li><li>Lettuce, chopped</li></ul>
+<p class="get">You know this from the start.</p><dl><div><dt>Sells for</dt><dd>$16</dd></div><div><dt>Food costs</dt><dd>$4</dd></div></dl></article><article class="ticket"><p class="when">From the start</p><h3>Salad</h3><ul><li>Lettuce, chopped</li><li>Tomato, chopped</li></ul>
+<p class="get">You know this from the start.</p><dl><div><dt>Sells for</dt><dd>$11</dd></div><div><dt>Food costs</dt><dd>$2</dd></div></dl></article><article class="ticket"><p class="when">After day 2</p><h3>Soup</h3><ul><li>Tomato, chopped</li><li>Onion, chopped</li><li>Cook both together in the pot (9 seconds)</li></ul>
+<p class="get">Buy the soup pot for $80.</p><dl><div><dt>Sells for</dt><dd>$17</dd></div><div><dt>Food costs</dt><dd>$2</dd></div></dl></article><article class="ticket"><p class="when">After day 7</p><h3>Pizza</h3><ul><li>Dough</li><li>Tomato, chopped</li><li>Cheese, chopped</li><li>Bake all three in the oven (11 seconds)</li></ul>
+<p class="get">Buy the pizza oven for $200.</p><dl><div><dt>Sells for</dt><dd>$28</dd></div><div><dt>Food costs</dt><dd>$5</dd></div></dl></article><article class="ticket"><p class="when">After day 9</p><h3>Sundae</h3><ul><li>Ice cream</li><li>Berries</li></ul>
+<p class="get">Buy ice cream sundaes for $120. You need a freezer first.</p><dl><div><dt>Sells for</dt><dd>$19</dd></div><div><dt>Food costs</dt><dd>$4</dd></div></dl></article><article class="ticket"><p class="when">After day 12</p><h3>Sushi</h3><ul><li>Rice, cooked in the pot (8 seconds)</li><li>Fish, chopped</li></ul>
+<p class="get">Buy sushi for $280. You need a soup pot first.</p><dl><div><dt>Sells for</dt><dd>$30</dd></div><div><dt>Food costs</dt><dd>$5</dd></div></dl></article><article class="ticket"><p class="when">After day 10, coffee shop</p><h3>Coffee</h3><ul><li>Beans, in the coffee machine (5 seconds)</li></ul>
+<p class="get">Buy the coffee shop for $900.</p><dl><div><dt>Sells for</dt><dd>$7</dd></div><div><dt>Food costs</dt><dd>$1</dd></div></dl></article><article class="ticket"><p class="when">After day 10, coffee shop</p><h3>Latte</h3><ul><li>Beans, in the coffee machine (5 seconds)</li><li>Milk, added to the cup</li></ul>
+<p class="get">Buy the coffee shop for $900.</p><dl><div><dt>Sells for</dt><dd>$10</dd></div><div><dt>Food costs</dt><dd>$2</dd></div></dl></article><article class="ticket"><p class="when">After day 11, coffee shop</p><h3>Cake</h3><ul><li>A slice of cake, straight from the cupboard</li></ul>
+<p class="get">Buy cakes for $150. You need the coffee shop first.</p><dl><div><dt>Sells for</dt><dd>$9</dd></div><div><dt>Food costs</dt><dd>$3</dd></div></dl></article></div>
+<h2 id="ingredients">Ingredients</h2>
+<p class="lead">You can order an ingredient once you own a recipe that uses it. A box holds 5 portions. Rush deliveries cost half as much again, and the market is cheaper than a normal order. Coffee shop supplies are only sold at the order desks and go straight into its cupboard, which holds 90 portions.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Ingredients table"><table>
+<thead><tr><th scope="col">Ingredient</th><th scope="col">Unlocks</th><th scope="col">Used in</th><th scope="col">Can be chopped</th><th scope="col" class="n">Box of 5</th><th scope="col" class="n">Keeps on shelf</th><th scope="col" class="n">Keeps in fridge</th><th scope="col" class="n">Keeps in freezer</th></tr></thead>
+<tbody><tr><th scope="row">Bun</th><td>From the start</td><td>Burger</td><td>No</td><td class="n">$5</td><td class="n">2 days</td><td class="n">3 days</td><td class="n">9 days</td></tr><tr><th scope="row">Meat</th><td>From the start</td><td>Burger</td><td>No</td><td class="n">$10</td><td class="n">1 day</td><td class="n">3 days</td><td class="n">12 days</td></tr><tr><th scope="row">Lettuce</th><td>From the start</td><td>Burger, salad</td><td>Yes</td><td class="n">$5</td><td class="n">1 day</td><td class="n">3 days</td><td class="n">1 day</td></tr><tr><th scope="row">Tomato</th><td>From the start</td><td>Salad, soup, pizza</td><td>Yes</td><td class="n">$5</td><td class="n">2 days</td><td class="n">4 days</td><td class="n">6 days</td></tr><tr><th scope="row">Onion</th><td>After day 2<small>with soup pot</small></td><td>Soup</td><td>Yes</td><td class="n">$5</td><td class="n">3 days</td><td class="n">5 days</td><td class="n">8 days</td></tr><tr><th scope="row">Dough</th><td>After day 7<small>with pizza oven</small></td><td>Pizza</td><td>No</td><td class="n">$10</td><td class="n">1 day</td><td class="n">3 days</td><td class="n">12 days</td></tr><tr><th scope="row">Cheese</th><td>After day 7<small>with pizza oven</small></td><td>Pizza</td><td>Yes</td><td class="n">$10</td><td class="n">1 day</td><td class="n">6 days</td><td class="n">10 days</td></tr><tr><th scope="row">Ice cream</th><td>After day 9<small>with ice cream sundaes</small></td><td>Sundae</td><td>No</td><td class="n">$10</td><td class="n">1 day</td><td class="n">1 day</td><td class="n">14 days</td></tr><tr><th scope="row">Berries</th><td>After day 9<small>with ice cream sundaes</small></td><td>Sundae</td><td>No</td><td class="n">$10</td><td class="n">1 day</td><td class="n">3 days</td><td class="n">12 days</td></tr><tr><th scope="row">Rice</th><td>After day 12<small>with sushi</small></td><td>Sushi</td><td>No</td><td class="n">$5</td><td class="n">8 days</td><td class="n">8 days</td><td class="n">8 days</td></tr><tr><th scope="row">Fish</th><td>After day 12<small>with sushi</small></td><td>Sushi</td><td>Yes</td><td class="n">$20</td><td class="n">1 day</td><td class="n">2 days</td><td class="n">10 days</td></tr><tr><th scope="row">Beans</th><td>After day 10<small>with coffee shop</small></td><td>Coffee, latte</td><td>No</td><td class="n">$5</td><td class="n" colspan="3">14 days in the coffee shop cupboard</td></tr><tr><th scope="row">Milk</th><td>After day 10<small>with coffee shop</small></td><td>Latte</td><td>No</td><td class="n">$5</td><td class="n" colspan="3">4 days in the coffee shop cupboard</td></tr><tr><th scope="row">Cake</th><td>After day 11<small>with cakes</small></td><td>Cake</td><td>No</td><td class="n">$15</td><td class="n" colspan="3">3 days in the coffee shop cupboard</td></tr></tbody></table></div>
+<h2 id="unlocks">Unlocks</h2>
+<p class="lead">Buy these in the town square. Where there are several prices, you can buy it that many times, and each one costs the next price. Staff are free to hire and paid by the day. Rent is $5 a day for everything you have bought after the first ten, not counting staff.</p>
+<div class="pick" role="group" aria-label="Show one shop"><button type="button" aria-pressed="true" data-pick="All">All shops</button><button type="button" aria-pressed="false" data-pick="Construction">Construction</button><button type="button" aria-pressed="false" data-pick="Recruitment">Recruitment</button><button type="button" aria-pressed="false" data-pick="Furniture">Furniture</button><button type="button" aria-pressed="false" data-pick="Kitchen supplies">Kitchen supplies</button><button type="button" aria-pressed="false" data-pick="Advertising">Advertising</button><button type="button" aria-pressed="false" data-pick="Clothes">Clothes</button><button type="button" aria-pressed="false" data-pick="Old coffee shop">Old coffee shop</button></div>
+<div id="days"><section class="day"><h3><span>From the</span><b>Start</b></h3><ul><li data-shop="Furniture"><div><h4>Another table</h4><p>Seats one more customer. You start with 2 and can have 8.</p><p class="need">Tables 5 to 8 need the bigger dining room</p></div><p class="shop">Furniture</p><p class="cost">$45, $70, $110, $150, $200, $260</p></li><li data-shop="Kitchen supplies"><div><h4>Quicker shoes</h4><p>Everyone in the team walks 10% faster each time.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$50, $90, $160, $260</p></li><li data-shop="Kitchen supplies"><div><h4>Bigger tray</h4><p>Carry one more of everything.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$60, $180</p></li><li data-shop="Construction"><div><h4>Bigger shelves</h4><p>Room for 20 more portions. You start with room for 40.</p></div><p class="shop">Construction</p><p class="cost">$50, $110</p></li><li data-shop="Advertising"><div><h4>Flyers</h4><p>20% more customers for one day.</p></div><p class="shop">Advertising</p><p class="cost">$12 each time</p></li><li data-shop="Kitchen supplies"><div><h4>Knife upgrades</h4><p>Each one chops 25% faster than the last: steel knife, chef’s knife, master knife.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$40, $110, $240</p></li><li data-shop="Kitchen supplies"><div><h4>Sponge upgrades</h4><p>Each one washes and cleans 25% faster than the last: scrubbing brush, stiff brush, power scrubber.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$35, $90, $200</p></li><li data-shop="Clothes"><div><h4>Holiday shirt</h4><p>An outfit just for looks.</p></div><p class="shop">Clothes</p><p class="cost">$30</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>1</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Fridge</h4><p>Keeps food fresh for longer. Holds 25 portions.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$60</p></li><li data-shop="Kitchen supplies"><div><h4>Walk-in fridge</h4><p>Holds 70 portions.</p><p class="need">Needs the fridge</p></div><p class="shop">Kitchen supplies</p><p class="cost">$260</p></li><li data-shop="Kitchen supplies"><div><h4>Oven glove upgrades</h4><p>Each one gives cooked food 5 more seconds before it burns: thick, padded, fireproof.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$45, $100, $180</p></li><li data-shop="Clothes"><div><h4>Tracksuit</h4><p>An outfit that makes you walk 15% faster.</p></div><p class="shop">Clothes</p><p class="cost">$90</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>2</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Soup pot</h4><p>Adds soup to your recipes.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$80</p></li><li data-shop="Kitchen supplies"><div><h4>Second soup pot</h4><p>Cook two pots at once.</p><p class="need">Needs the soup pot</p></div><p class="shop">Kitchen supplies</p><p class="cost">$160</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>3</b></h3><ul><li data-shop="Furniture"><div><h4>Decoration</h4><p>Better ambience: bigger tips and calmer customers.</p></div><p class="shop">Furniture</p><p class="cost">$60, $120, $220, $360</p></li><li data-shop="Advertising"><div><h4>Newspaper column</h4><p>10% more customers every day, each time you buy it.</p></div><p class="shop">Advertising</p><p class="cost">$70, $150, $280</p></li><li data-shop="Clothes"><div><h4>Dungarees</h4><p>An outfit that makes you wash and clean 30% faster.</p></div><p class="shop">Clothes</p><p class="cost">$110</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>4</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Second grill</h4><p>Cook two burgers at once.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$90</p></li><li data-shop="Advertising"><div><h4>Radio advert</h4><p>45% more customers for one day.</p></div><p class="shop">Advertising</p><p class="cost">$35 each time</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>5</b></h3><ul><li data-shop="Recruitment"><div><h4>Waiter</h4><p>Takes orders, serves and clears. You can have 2.</p></div><p class="shop">Recruitment</p><p class="cost">$25 a day each</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>6</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Hotter burners</h4><p>Everything cooks 15% faster each time.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$80, $150, $260</p></li><li data-shop="Clothes"><div><h4>Sushi chef outfit</h4><p>An outfit that makes you chop 35% faster.</p></div><p class="shop">Clothes</p><p class="cost">$160</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>7</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Pizza oven</h4><p>Adds pizza to your recipes.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$200</p></li><li data-shop="Kitchen supplies"><div><h4>Second pizza oven</h4><p>Bake two pizzas at once.</p><p class="need">Needs the pizza oven and the bigger kitchen</p></div><p class="shop">Kitchen supplies</p><p class="cost">$320</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>8</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>More plates</h4><p>Four more plates before you must wash up.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$60, $110</p></li><li data-shop="Clothes"><div><h4>Waistcoat</h4><p>An outfit that makes tips 50% bigger when you serve.</p></div><p class="shop">Clothes</p><p class="cost">$180</p></li><li data-shop="Kitchen supplies"><div><h4>Freezer</h4><p>Keeps most food for a week or more. Holds 25 portions.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$160</p></li><li data-shop="Kitchen supplies"><div><h4>Walk-in freezer</h4><p>Holds 70 portions.</p><p class="need">Needs the freezer</p></div><p class="shop">Kitchen supplies</p><p class="cost">$340</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>9</b></h3><ul><li data-shop="Recruitment"><div><h4>Cleaner</h4><p>Washes up, mops and wipes.</p></div><p class="shop">Recruitment</p><p class="cost">$20 a day</p></li><li data-shop="Kitchen supplies"><div><h4>Ice cream sundaes</h4><p>Adds sundaes to your recipes.</p><p class="need">Needs the freezer</p></div><p class="shop">Kitchen supplies</p><p class="cost">$120</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>10</b></h3><ul><li data-shop="Construction"><div><h4>Bigger dining room</h4><p>Room for up to eight tables.</p></div><p class="shop">Construction</p><p class="cost">$350</p></li><li data-shop="Advertising"><div><h4>TV advert</h4><p>90% more customers for one day.</p></div><p class="shop">Advertising</p><p class="cost">$90 each time</p></li><li data-shop="Clothes"><div><h4>Pirate outfit</h4><p>An outfit just for looks.</p></div><p class="shop">Clothes</p><p class="cost">$80</p></li><li data-shop="Old coffee shop"><div><h4>Coffee shop</h4><p>The abandoned shop at the east end of the square. Clean it up and run two places. Comes with one coffee machine, three tables, 10 beans and 5 milk.</p></div><p class="shop">Old coffee shop</p><p class="cost">$900</p></li><li data-shop="Recruitment"><div><h4>Barista</h4><p>Runs the coffee shop while you are out. You can have 2.</p><p class="need">Needs the coffee shop</p></div><p class="shop">Recruitment</p><p class="cost">$90 a day each</p></li><li data-shop="Furniture"><div><h4>Coffee shop table</h4><p>Seats one more coffee drinker. You start with 3 and can have 6.</p><p class="need">Needs the coffee shop</p></div><p class="shop">Furniture</p><p class="cost">$120, $180, $250</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>11</b></h3><ul><li data-shop="Construction"><div><h4>Wine cupboard</h4><p>Every table also buys a $4 drink.</p></div><p class="shop">Construction</p><p class="cost">$260</p></li><li data-shop="Construction"><div><h4>Wine cellar</h4><p>Drinks sell for $9.</p><p class="need">Needs the wine cupboard</p></div><p class="shop">Construction</p><p class="cost">$520</p></li><li data-shop="Kitchen supplies"><div><h4>Cakes</h4><p>Adds cake to the coffee shop. No cooking needed.</p><p class="need">Needs the coffee shop</p></div><p class="shop">Kitchen supplies</p><p class="cost">$150</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>12</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Sushi</h4><p>Adds sushi to your recipes.</p><p class="need">Needs the soup pot</p></div><p class="shop">Kitchen supplies</p><p class="cost">$280</p></li><li data-shop="Kitchen supplies"><div><h4>Second coffee machine</h4><p>Make two coffees at once.</p><p class="need">Needs the coffee shop</p></div><p class="shop">Kitchen supplies</p><p class="cost">$260</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>13</b></h3><ul><li data-shop="Recruitment"><div><h4>Chef</h4><p>Cooks what customers order.</p></div><p class="shop">Recruitment</p><p class="cost">$90 a day</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>14</b></h3><ul><li data-shop="Construction"><div><h4>Bigger kitchen</h4><p>More room, another chopping board and two more counters.</p></div><p class="shop">Construction</p><p class="cost">$180</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>15</b></h3><ul><li data-shop="Clothes"><div><h4>Superhero outfit</h4><p>An outfit that lets you walk, chop, wash and clean 20% faster.</p></div><p class="shop">Clothes</p><p class="cost">$450</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>16</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Sushi conveyor belt</h4><p>Serves sushi from the pass to tables 1 and 2.</p><p class="need">Needs sushi</p></div><p class="shop">Kitchen supplies</p><p class="cost">$400</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>18</b></h3><ul><li data-shop="Furniture"><div><h4>Golden sloth statue</h4><p>The talk of the town. 15% more customers, every day.</p></div><p class="shop">Furniture</p><p class="cost">$2,000</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>19</b></h3><ul><li data-shop="Kitchen supplies"><div><h4>Finer recipes</h4><p>Every meal and drink sells for 3% more, in both places. Never runs out.</p></div><p class="shop">Kitchen supplies</p><p class="cost">$600, then a fifth more each time</p></li></ul></section>
+<section class="day"><h3><span>After day</span><b>20</b></h3><ul><li data-shop="Advertising"><div><h4>Sponsor the town</h4><p>3% more customers, every day. Never runs out.</p></div><p class="shop">Advertising</p><p class="cost">$500, then a fifth more each time</p></li></ul></section></div>
+</main>
+<footer>The numbers come from the game’s rules file, Assets/Scripts/Rules.cs. If you change them there, this page needs updating too.</footer>
+<script>
+const buttons = document.querySelectorAll('[data-pick]');
+buttons.forEach(b => b.addEventListener('click', () => {
+  buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('.day').forEach(day => {
+    let any = false;
+    day.querySelectorAll('li').forEach(li => { li.hidden = b.dataset.pick !== 'All' && li.dataset.shop !== b.dataset.pick; any = any || !li.hidden; });
+    day.hidden = !any;
+  });
+}));
+</script>
+</body>
+</html>

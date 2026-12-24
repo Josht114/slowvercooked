@@ -6,7 +6,7 @@ namespace Slovercooked
     /// <summary>Which model to use, and the colours to give it. Leave a colour out to keep the model's own.</summary>
     public struct Look
     {
-        public string model, skin, top, legs, hair;
+        public string model, skin, top, legs, hair, scarf, apron;
 
         public string Tint(string material)
         {
@@ -16,12 +16,14 @@ namespace Slovercooked
                 case "Shirt": case "Knit": return top;
                 case "Trousers": return legs;
                 case "Hair": return hair;
+                case "Scarf": return scarf;
+                case "White": return apron;
                 default: return null;
             }
         }
     }
 
-    /// <summary>A body that can walk along a path and carry dishes. Game decides what it does.</summary>
+    /// <summary>A body that can walk along a path and carry things. Game decides what it does.</summary>
     public class Person : MonoBehaviour
     {
         const float SeatDrop = .25f; // how far the hips sink to reach the chair
@@ -35,7 +37,9 @@ namespace Slovercooked
         }
 
         public readonly List<Vector2> path = new List<Vector2>(); // floor points as x, z
-        public readonly List<Dish> carry = new List<Dish>();
+        bool carrying;
+        Transform tool;
+        string toolName;
         Transform model, hold, handL, handR;
         Vector3 standing;
         Joint spine, head, armL, armR, foreL, foreR, legL, legR, shinL, shinR;
@@ -115,7 +119,7 @@ namespace Slovercooked
             }
             else { Bend(legL, 0, ease); Bend(shinL, 0, ease); Bend(legR, 0, ease); Bend(shinR, 0, ease); }
 
-            if (carry.Count > 0) { Bend(armL, -22, ease); Bend(armR, -22, ease); Bend(foreL, -88, ease); Bend(foreR, -88, ease); }
+            if (carrying) { Bend(armL, -22, ease); Bend(armR, -22, ease); Bend(foreL, -88, ease); Bend(foreR, -88, ease); }
             else if (seated)
             {
                 float lift = eating ? Mathf.Max(0, Mathf.Sin(phase * 1.5f)) : 0; // fork to mouth
@@ -128,7 +132,29 @@ namespace Slovercooked
                 Bend(armL, arm, ease); Bend(foreL, arm - elbow, ease);
                 Bend(armR, -arm, ease); Bend(foreR, -arm - elbow, ease);
             }
+            if (tool)
+            {
+                float beat = Mathf.Sin(Time.time * 16);
+                bool chopping = toolName.StartsWith("Knife");
+                Bend(armR, -34 - beat * 6, ease); Bend(foreR, -80 - beat * (chopping ? 16 : 6), ease);
+                Bend(armL, -30, ease); Bend(foreL, -74, ease); // the other hand holds things still
+                tool.position = handR.position + transform.forward * (.12f + (chopping ? 0 : beat * .06f)) + Vector3.up * .02f;
+                tool.rotation = transform.rotation * Quaternion.Euler(chopping ? -beat * 14 : 12, 0, 0);
+            }
             hold.position = (handL.position + handR.position) / 2 + transform.forward * .1f + Vector3.up * .05f;
+        }
+
+        /// <summary>Works with a tool in the right hand, or puts it away again when there is none.</summary>
+        public void Use(string name)
+        {
+            if (carrying) name = null;
+            if (name == toolName) return;
+            toolName = name;
+            if (tool) Destroy(tool.gameObject);
+            tool = null;
+            if (name == null) return;
+            tool = Kit.Group("Tool", transform);
+            Kit.Model(name, tool, turn: 0);
         }
 
         public void Face(Vector2 dir, float dt)
@@ -148,14 +174,17 @@ namespace Slovercooked
             return false;
         }
 
-        public void Take(Dish d) { carry.Add(d); ShowCarry(); }
-        public void Give(Dish d) { carry.Remove(d); ShowCarry(); }
-        public void DropAll() { carry.Clear(); ShowCarry(); }
-
-        void ShowCarry()
+        /// <summary>Shows what is being carried, stacked or side by side.</summary>
+        public void ShowHeld(List<Item> held)
         {
+            carrying = held.Count > 0;
             foreach (Transform t in hold) Destroy(t.gameObject);
-            for (int i = 0; i < carry.Count; i++) Kit.DishModel(carry[i], hold, 0, i * .36f, 0);
+            bool sideBySide = held.Count > 1 && held[0].Loose;
+            for (int i = 0; i < held.Count; i++)
+            {
+                float step = held[i].kind == Item.Kind.Dirty ? .07f : held[i].plate && held[i].parts.Count == 0 ? .04f : .33f;
+                held[i].Show(hold, sideBySide ? new Vector3((i - (held.Count - 1) / 2f) * .24f, 0, i % 2 * .12f) : new Vector3(0, i * step, 0));
+            }
         }
     }
 }

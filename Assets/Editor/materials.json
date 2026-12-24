@@ -417,6 +417,190 @@
    "glow": 0.55
   },
   {
+   "name": "MeatRaw",
+   "texture": "plaster",
+   "colour": "#d0605c",
+   "metallic": 0,
+   "smoothness": 1.4,
+   "glow": 0
+  },
+  {
+   "name": "Onion",
+   "texture": "",
+   "colour": "#a8527f",
+   "metallic": 0,
+   "smoothness": 0.7,
+   "glow": 0
+  },
+  {
+   "name": "OnionInside",
+   "texture": "",
+   "colour": "#f1e3ea",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Dough",
+   "texture": "plaster",
+   "colour": "#f7e6c0",
+   "metallic": 0,
+   "smoothness": 0.8,
+   "glow": 0
+  },
+  {
+   "name": "Rice",
+   "texture": "plaster",
+   "colour": "#ffffff",
+   "metallic": 0,
+   "smoothness": 0.8,
+   "glow": 0
+  },
+  {
+   "name": "Salmon",
+   "texture": "",
+   "colour": "#f58a5b",
+   "metallic": 0,
+   "smoothness": 0.75,
+   "glow": 0
+  },
+  {
+   "name": "FishSkin",
+   "texture": "",
+   "colour": "#7f95a3",
+   "metallic": 0.3,
+   "smoothness": 0.75,
+   "glow": 0
+  },
+  {
+   "name": "Nori",
+   "texture": "",
+   "colour": "#1f2f25",
+   "metallic": 0,
+   "smoothness": 0.4,
+   "glow": 0
+  },
+  {
+   "name": "IceCream",
+   "texture": "plaster",
+   "colour": "#ffd9de",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "Berry",
+   "texture": "",
+   "colour": "#a3213f",
+   "metallic": 0,
+   "smoothness": 0.8,
+   "glow": 0
+  },
+  {
+   "name": "Cardboard",
+   "texture": "fabric",
+   "colour": "#c59a63",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Slate",
+   "texture": "char",
+   "colour": "#8a9a96",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "Chalk",
+   "texture": "",
+   "colour": "#f4f1e6",
+   "metallic": 0,
+   "smoothness": 0.1,
+   "glow": 0
+  },
+  {
+   "name": "Rubber",
+   "texture": "",
+   "colour": "#3a3d40",
+   "metallic": 0,
+   "smoothness": 0.35,
+   "glow": 0
+  },
+  {
+   "name": "Spill",
+   "texture": "",
+   "colour": "#9a6a35",
+   "metallic": 0,
+   "smoothness": 0.95,
+   "glow": 0
+  },
+  {
+   "name": "Water",
+   "texture": "",
+   "colour": "#8fc4cf",
+   "metallic": 0,
+   "smoothness": 0.95,
+   "glow": 0
+  },
+  {
+   "name": "Bottle",
+   "texture": "",
+   "colour": "#1f3d2b",
+   "metallic": 0.1,
+   "smoothness": 0.9,
+   "glow": 0
+  },
+  {
+   "name": "WoodOld",
+   "texture": "wood",
+   "colour": "#a8a294",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "PlasterOld",
+   "texture": "plaster",
+   "colour": "#a69c86",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
+   "name": "Mint",
+   "texture": "plaster",
+   "colour": "#b9d8c4",
+   "metallic": 0,
+   "smoothness": 1,
+   "glow": 0
+  },
+  {
+   "name": "CoffeeBean",
+   "texture": "",
+   "colour": "#3a2114",
+   "metallic": 0,
+   "smoothness": 0.6,
+   "glow": 0
+  },
+  {
+   "name": "Coffee",
+   "texture": "",
+   "colour": "#4b2a16",
+   "metallic": 0,
+   "smoothness": 0.9,
+   "glow": 0
+  },
+  {
+   "name": "Sponge",
+   "texture": "bun",
+   "colour": "#fff0cf",
+   "metallic": 0,
+   "smoothness": 0.5,
+   "glow": 0
+  },
+  {
    "name": "Cable",
    "texture": "",
    "colour": "#2b2a28",

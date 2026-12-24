@@ -279,7 +279,8 @@ def cook(b):
 
 # ---------- The sloth ----------
 
-def sloth(b):
+def bare_sloth(b, fur=("arms", "legs", "body")):
+    """The animal itself. Shaggy fur is left off where clothes cover it."""
     k = b.k
     body = [((0, .01, .66), (.225, .19, .17)), ((0, .0, .82), (.24, .205, .2)), ((0, .005, 1.0), (.215, .175, .17)), ((0, .01, 1.12), (.17, .14, .12)), ((0, .005, 1.23), (.12, .11, .1))]
     b.add(blob(body, .018, 6, 2200), "Fur", weight=b.torso)
@@ -315,8 +316,12 @@ def sloth(b):
         b.add(lid, "FurDark", eye, weight="Head")
     b.add(blob([((0, -.247, 1.4), (.036, .022, .021)), ((0, -.246, 1.385), (.022, .018, .018))], .006, 2, 500), "Nose", weight="Head")
     b.add(tube(curve([(-.082, -.205, 1.352), (-.045, -.232, 1.335), (0, -.243, 1.333), (.045, -.232, 1.335), (.082, -.205, 1.352)], 5), .0052, 7), "Nose", weight="Head")
-    tufts(b)
-    # Kit: white apron, red scarf and a tall hat
+    tufts(b, fur)
+
+
+def sloth(b):
+    """White apron, red scarf and a tall hat."""
+    bare_sloth(b)
     b.add(patch([(.5, .27, .245, 0), (.6, .27, .24, 0), (.72, .262, .228, 0), (.84, .258, .224, 0), (.93, .24, .213, 0)], 1.25), "White", weight=b.torso)
     b.add(patch([(.92, .235, .213, 0), (1.0, .222, .196, 0), (1.09, .19, .165, .002)], .62), "White", weight="Spine")
     b.add(tube([(cos(a) * .247, sin(a) * .214, .9) for a in (i / 32 * 2 * pi for i in range(33))], .011, 8), "White", weight="Spine")
@@ -327,7 +332,7 @@ def sloth(b):
     toque(b, 1.585, .165, y=.02)
 
 
-def tufts(b):
+def tufts(b, where):
     """Shaggy locks along the silhouette, so the fur isn't a smooth shell."""
     def lock(p, n, down, size, weight, mat):
         d = (down + n * .3 + Vector((random.uniform(-.2, .2), random.uniform(-.2, .2), 0))).normalized()
@@ -352,27 +357,176 @@ def tufts(b):
         if n.y < -.3 and abs(n.x) < .85: continue
         out = Vector((n.x, n.y, 0)).normalized()
         lock(Vector((0, .01, 1.43)) + Vector((n.x * .228, n.y * .208, n.z * .198)), n, (down + out * .5), random.uniform(.07, .115), "Head", "Fur")
-    for i in range(260):  # back and sides
+    for i in range(260 if "body" in where else 0):  # back and sides
         a = random.uniform(-.35, pi + .35); z = random.uniform(.6, 1.14)
         w = .235 if z < .9 else .235 - (z - .9) * .3
         n = Vector((cos(a), sin(a), .1)).normalized()
         lock(Vector((n.x * w, n.y * w * .84, z)), n, down, random.uniform(.08, .13), b.torso, "Fur")
     for s in (-1, 1):
-        for i in range(150):  # arms
+        for i in range(150 if "arms" in where else 0):  # arms
             t = random.random(); a = random.uniform(0, 2 * pi)
             p, q = (Vector(b.k["shoulder"]), Vector(b.k["elbow"])) if t < .5 else (Vector(b.k["elbow"]), Vector(b.k["wrist"]))
             c = p.lerp(q, (t * 2) % 1); c.x *= s
             n = Vector((cos(a), sin(a), 0))
             lock(c + n * (.082 - .012 * t), n, down, random.uniform(.06, .095), b.arm, "Fur")
-        for i in range(90):  # legs
+        for i in range(90 if "legs" in where else 0):  # legs
             t, a = random.random(), random.uniform(0, 2 * pi)
             c = Vector(b.k["hip"]).lerp(Vector(b.k["ankle"]), .25 + t * .65); c.x *= s
             n = Vector((cos(a), sin(a), 0))
             lock(c + n * (.108 - .025 * t), n, down, random.uniform(.06, .085), b.leg, "Fur")
 
 
+# ---------- Outfits for the sloth ----------
+# Each has something made of Scarf, which takes the player's colour when several people play.
+
+TOP = ((.6, .27, .24), (.72, .268, .234), (.84, .266, .232), (.93, .25, .22), (1.0, .234, .205), (1.09, .2, .176), (1.17, .155, .14), (1.21, .135, .125))
+
+
+def loop(b, z, w, d, r, mat, weight, y=0):
+    b.add(tube([(cos(a) * w, y + sin(a) * d, z) for a in (i / 32 * 2 * pi for i in range(33))], r, 8), mat, weight=weight)
+
+
+def body_at(z):
+    """How wide and deep a top is at this height."""
+    for (a, w, d), (c, w2, d2) in zip(TOP, TOP[1:]):
+        if a <= z <= c:
+            t = (z - a) / (c - a)
+            return w + (w2 - w) * t, d + (d2 - d) * t
+    return TOP[0][1:] if z < TOP[0][0] else TOP[-1][1:]
+
+
+def top(b, mat, lo=.6, hi=1.21, grow=0, stripes=None):
+    if stripes:
+        n = 9
+        for i in range(n):
+            z0, z1 = lo + (hi - lo) * i / n, lo + (hi - lo) * (i + 1) / n
+            top(b, stripes if i % 2 else mat, z0, z1, grow)
+        return
+    zs = [lo] + [z for z, _, _ in TOP if lo < z < hi] + [hi]
+    b.add(skin_rings(ringed([(z, body_at(z)[0] + grow, body_at(z)[1] + grow, 0) for z in zs], power=2), False, False), mat, weight=b.torso)
+
+
+def sleeves(b, mat, long=True, grow=.02):
+    path = lambda s: curve([(s * .16, 0, 1.11), (s * .24, 0, 1.09), (s * .295, 0, .95), (s * .35, 0, .81), (s * .375, 0, .55)], 5)
+    n = 21 if long else 12
+    b.both(lambda s: tube(path(s)[:n], [(.1 - .016 * i / 20) + grow for i in range(n)], 16), mat, b.arm)
+
+
+def legs(b, mat, long=True, grow=.02):
+    b.add(skin_rings(ringed([(.46, .2, .17, 0), (.52, .25, .222, 0), (.6, .262, .232, 0), (.68, .264, .232, 0)], power=2)), mat, weight=b.torso)
+    path = lambda s: curve([(s * .14, 0, .56), (s * .155, 0, .33), (s * .16, 0, .1)], 6)
+    n = 13 if long else 6
+    b.both(lambda s: tube(path(s)[:n], [(.128 - .036 * i / 12) + grow for i in range(n)], 16), mat, b.leg)
+
+
+def neckerchief(b, mat="Scarf"):
+    b.add(lathe([(.13, 1.185), (.168, 1.19), (.182, 1.215), (.172, 1.245), (.13, 1.255)], 40), mat, weight="Spine")
+    b.add(blob([((0, -.19, 1.2), (.034, .024, .03)), ((0, -.2, 1.14), (.036, .014, .055))], .008, 1, 400), mat, weight="Spine")
+
+
+def headband(b, mat, z=1.555, high=.03):
+    b.add(skin_rings(ringed([(z - high, .232, .226, .005), (z, .232, .226, .005), (z + high, .222, .216, .005)], power=2), False, False), mat, weight="Head")
+
+
+def brim_hat(b, mat, band, brim=.36, tall=.17, r=.2):
+    b.add(lathe([(r, .01), (brim * .8, 0), (brim, .012), (brim, .022), (r * 1.03, .03), (r, .05), (r * .95, tall), (r * .7, tall + .035), (.01, tall + .04)], 40), mat, (0, .015, 1.59), (-.08, 0, 0), weight="Head")
+    b.add(lathe([(r * 1.035, .03), (r * 1.04, .04), (r * 1.01, .085), (r * .98, .087)], 40), band, (0, .015, 1.59), (-.08, 0, 0), weight="Head")
+
+
+def holiday(b):
+    bare_sloth(b, ("arms", "legs"))
+    legs(b, "Card", long=False)
+    top(b, "Cushion", .55, 1.16, .012); sleeves(b, "Cushion", long=False)
+    for i in range(34):  # flowers
+        a, z = i * 2.4, .62 + i % 17 * .029
+        w, d = body_at(z)
+        at = Vector((cos(a) * (w + .013), sin(a) * (d + .013), z))
+        for j in range(5):
+            q = j * 2 * pi / 5
+            b.add(ball(.017, .017, .017, 7, 5), "BulbYellow" if i % 2 else "Card", at + Vector((-sin(a) * cos(q) * .022, cos(a) * cos(q) * .022, sin(q) * .022)), weight=b.torso)
+    brim_hat(b, "Sesame", "Scarf")
+
+
+def tracksuit(b):
+    bare_sloth(b, ())
+    legs(b, "Shirt"); top(b, "Shirt", .58, 1.21, .01); sleeves(b, "Shirt")
+    b.both(lambda s: tube([(s * .345, 0, 1.06), (s * .4, 0, .95), (s * .452, 0, .81), (s * .478, 0, .56)], .014, 8), "Card", b.arm)
+    b.both(lambda s: tube([(s * .288, 0, .52), (s * .29, 0, .33), (s * .273, 0, .12)], .014, 8), "Card", b.leg)
+    b.add(tube([(0, -(body_at(z)[1] + .012), z) for z in (.6, .72, .84, .93, 1.0, 1.09, 1.17)], .008, 6), "Card", weight=b.torso)
+    loop(b, 1.215, .142, .132, .024, "Shirt", "Spine")
+    loop(b, .59, .272, .244, .02, "Card", "Hips")
+    headband(b, "Scarf")
+
+
+def dungarees(b):
+    bare_sloth(b, ("arms",))
+    top(b, "Card", .7, 1.2); sleeves(b, "Card", long=False, grow=.012)
+    legs(b, "Trousers"); top(b, "Trousers", .56, .86, .014)
+    b.add(patch([(.84, .272, .24, 0), (.93, .258, .228, 0), (1.03, .23, .206, 0)], .75, .012), "Trousers", weight=b.torso)
+    b.add(patch([(.88, .28, .254, 0), (.96, .262, .236, 0)], .38, .01), "Trousers", weight=b.torso)
+    for s in (-1, 1):
+        b.add(tube(curve([(s * .13, -.19, 1.02), (s * .13, -.15, 1.13), (s * .125, -.03, 1.19), (s * .12, .1, 1.17), (s * .1, .2, 1.02), (s * .08, .238, .86)], 4), .02, 8, squash=.6), "Trousers", weight="Spine")
+        b.add(ball(.018, .012, .018, 10, 6), "Brass", (s * .13, -.205, 1.02), weight="Spine")
+    neckerchief(b)
+    # Flat cap
+    b.add(lathe([(.205, 0), (.235, .03), (.225, .08), (.12, .125), (.01, .13)], 36), "Trousers", (0, .02, 1.565), (.06, 0, 0), weight="Head")
+    b.add(ball(.15, .11, .016, 20, 8), "Trousers", (0, -.215, 1.575), (.18, 0, 0), weight="Head")
+
+
+def sushi_chef(b):
+    bare_sloth(b, ("legs",))
+    top(b, "White", .58, 1.19, .012); sleeves(b, "White", grow=.028)
+    for s in (-1, 1):  # crossed lapels
+        b.add(tube(curve([(s * .1, -.09, 1.2), (s * .085, -.175, 1.1), (s * .02, -.222, .99), (-s * .06, -.243, .88)], 4), .02, 8, squash=.6), "Vest", weight=b.torso)
+    b.add(patch([(.36, .3, .275, 0), (.5, .29, .265, 0), (.62, .284, .255, 0), (.8, .282, .25, 0)], 1.3), "Vest", weight=b.torso)
+    loop(b, .8, .278, .245, .018, "Scarf", b.torso)
+    headband(b, "White", high=.026)
+    b.add(lathe([(.03, 0), (.03, .006), (.01, .008)], 20), "Scarf", (0, -.221, 1.555), (pi / 2, 0, 0), weight="Head")
+    b.add(blob([((0, .245, 1.555), (.03, .024, .03)), ((-.05, .26, 1.51), (.018, .012, .06), (0, .5, 0)), ((.05, .26, 1.51), (.018, .012, .06), (0, -.5, 0))], .008, 1, 400), "White", weight="Head")
+
+
+def waistcoat(b):
+    bare_sloth(b, ())
+    top(b, "White", .58, 1.21); sleeves(b, "White"); legs(b, "Black")
+    top(b, "Vest", .62, 1.08, .012)
+    b.add(patch([(.9, .272, .238, 0), (1.0, .25, .222, 0), (1.12, .2, .182, 0)], .32, .006), "White", weight="Spine")
+    for z in (.68, .75, .82): b.add(ball(.013, .008, .013, 10, 6), "Brass", (0, -(body_at(z)[1] + .016), z), weight=b.torso)
+    b.add(blob([((s * .05, -.172, 1.17), (.045, .02, .034)) for s in (-1, 1)] + [((0, -.176, 1.17), (.018, .02, .02))], .007, 1, 400), "Scarf", weight="Spine")
+    brim_hat(b, "Black", "Scarf", brim=.265, tall=.14, r=.195)
+
+
+def pirate(b):
+    bare_sloth(b, ("arms",))
+    legs(b, "Black", long=False); top(b, "Card", .6, 1.18, 0, stripes="Berry"); sleeves(b, "Card", long=False, grow=.012)
+    top(b, "Shoe", .64, .7, .016)
+    b.add(box(.08, .02, .075, .008), "Brass", (0, -.256, .67), weight=b.torso)
+    b.add(lathe([(.236, 0), (.24, .03), (.215, .09), (.13, .135), (.01, .145)], 36), "Scarf", (0, .01, 1.54), (.05, 0, 0), weight="Head")
+    b.add(blob([((.17, .17, 1.55), (.035, .03, .035)), ((.2, .2, 1.48), (.022, .016, .07), (0, -.3, 0)), ((.15, .215, 1.48), (.022, .016, .07), (0, .2, 0))], .008, 1, 400), "Scarf", weight="Head")
+    b.add(ball(.047, .018, .043, 18, 10), "Black", (-.08, -.236, 1.437), weight="Head")
+    b.add(tube(curve([(-.1, -.232, 1.46), (-.17, -.17, 1.5), (-.225, -.04, 1.54)], 5), .008, 6), "Black", weight="Head")
+    b.add(tube(curve([(-.05, -.246, 1.462), (.03, -.232, 1.51), (.12, -.19, 1.55)], 5), .008, 6), "Black", weight="Head")
+
+
+def hero(b):
+    bare_sloth(b, ())
+    legs(b, "Shirt"); top(b, "Shirt", .58, 1.2, .006); sleeves(b, "Shirt", grow=.014)
+    b.add(skin_rings(ringed([(.45, .215, .185, 0), (.52, .262, .234, 0), (.6, .274, .244, 0), (.66, .278, .246, 0)], power=2)), "Scarf", weight="Hips")
+    top(b, "BulbYellow", .66, .71, .018)
+    b.add(ball(.085, .014, .075, 24, 10), "BulbYellow", (0, -.206, 1.0), (-.2, 0, 0), weight="Spine")
+    b.add(blob([((-.018, -.222, 1.025), (.014, .01, .032), (0, .5, 0)), ((.004, -.222, 1.002), (.03, .01, .011)), ((.016, -.22, .975), (.014, .01, .032), (0, .5, 0))], .005, 1, 300), "Scarf", weight="Spine")
+    cape = patch([(.24, .4, -.4, .02), (.5, .36, -.35, .015), (.8, .32, -.285, .01), (1.05, .25, -.215, 0), (1.2, .17, -.155, 0)], 1.25, .012)
+    bmesh.ops.recalc_face_normals(cape, faces=cape.faces)
+    b.add(cape, "Scarf", weight="Spine")
+    loop(b, 1.2, .16, .148, .026, "Scarf", "Spine")
+    b.both(lambda s: tube([(s * .366, 0, .64), (s * .376, 0, .53)], .108, 18), "Scarf", b.arm)
+    headband(b, "Scarf", high=.022)
+
+
+OUTFITS = (("SlothHoliday", holiday), ("SlothTracksuit", tracksuit), ("SlothDungarees", dungarees), ("SlothSushi", sushi_chef),
+           ("SlothWaistcoat", waistcoat), ("SlothPirate", pirate), ("SlothHero", hero))
+
 made = []
-for name, joints, build in (("Sloth", SLOTH, sloth), ("Waiter", HUMAN, waiter), ("Cook", HUMAN, cook), ("CustomerA", HUMAN, customer_a), ("CustomerB", HUMAN, customer_b), ("CustomerC", HUMAN, customer_c)):
+for name, joints, build in (("Sloth", SLOTH, sloth), ("Waiter", HUMAN, waiter), ("Cook", HUMAN, cook), ("CustomerA", HUMAN, customer_a), ("CustomerB", HUMAN, customer_b), ("CustomerC", HUMAN, customer_c)) + tuple((n, SLOTH, f) for n, f in OUTFITS):
     b = Body("SK_" + name, joints)
     build(b)
     rig, o = b.finish_body()
@@ -381,6 +535,8 @@ for name, joints, build in (("Sloth", SLOTH, sloth), ("Waiter", HUMAN, waiter), 
     made.append(rig)
 
 if "--" in sys.argv:
+    for r in made[6:]: r.location = ((made.index(r) - 9) * 1.2, 40, 0)
+    made = made[:6]
     out = sys.argv[sys.argv.index("--") + 1]
     for i, r in enumerate(made): r.location.x = (i - 2.5) * .95
     preview(os.path.join(out, "c_all.png"), (0, 0, .92), 9.5, (1500, 620), angle=(12, 0), lens=55)

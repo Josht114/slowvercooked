@@ -76,8 +76,8 @@ namespace Slovercooked.EditorTools
                 cam.farClipPlane = 120;
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = Kit.Hex("#a9d3c8");
-                cam.transform.position = new Vector3(0, 15.5f, -14.6f);
-                cam.transform.LookAt(new Vector3(0, 0, -.3f));
+                cam.transform.position = new Vector3(0, 17.1f, -12.7f);
+                cam.transform.LookAt(new Vector3(0, 0, 2.1f));
 
                 var game = new GameObject("Game").AddComponent<Game>();
                 game.restaurant = restaurant;

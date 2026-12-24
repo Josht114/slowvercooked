@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Slovercooked
 {
@@ -39,6 +40,39 @@ namespace Slovercooked
             return t;
         }
 
+        static Font font;
+        public static Font Font => font ? font : font = Font.CreateDynamicFontFromOSFont(new[] { "Trebuchet MS", "Segoe UI", "Arial" }, 16);
+
+        /// <summary>A small card with a number on it, tilted back towards the camera.</summary>
+        public static void Label(Transform parent, Vector3 at, string text, float width, float tilt)
+        {
+            Write(parent, at, text, new Vector2(width, width * .76f), 100 / width, 72, tilt, "#3b2417").gameObject.AddComponent<Image>().color = Hex("#fff6e4");
+        }
+
+        /// <summary>Text in the world. fine is how many dots there are to a metre.</summary>
+        public static RectTransform Write(Transform parent, Vector3 at, string text, Vector2 size, float fine, int fontSize, float tilt, string ink)
+        {
+            var card = new GameObject("Label", typeof(Canvas)).GetComponent<RectTransform>();
+            card.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+            card.sizeDelta = size * fine;
+            card.position = at;
+            card.rotation = Quaternion.Euler(tilt, 0, 0);
+            card.localScale = Vector3.one / fine;
+            card.SetParent(parent, true);
+            var t = new GameObject("Number", typeof(Text)).GetComponent<Text>();
+            t.rectTransform.SetParent(card, false);
+            t.rectTransform.sizeDelta = card.sizeDelta;
+            t.font = Font;
+            t.fontSize = fontSize;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.color = Hex(ink);
+            t.text = text;
+            return card;
+        }
+
         /// <summary>
         /// Adds a model. Models face +z when they arrive; turn is how far to rotate them.
         /// Scenery and furniture use 180, so their fronts face the camera.
@@ -62,8 +96,5 @@ namespace Slovercooked
             }
             return t;
         }
-
-        public static GameObject DishModel(Dish dish, Transform parent, float x = 0, float y = 0, float z = 0)
-            => Model(dish.ToString(), parent, x, y, z).gameObject;
     }
 }
